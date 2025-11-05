@@ -11,3 +11,8 @@
 ### Illustrations
 
 <https://pixels.market/illustrations/doodledo?c=technology>
+
+## Design
+Luna Ben Elfkih
+Maria Josu
+Nabilah Binti Zulkifly
