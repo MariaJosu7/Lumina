@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from "astro:content";
+import MarkdownLayout from "../../layouts/Markdown.astro";
+// removed unused/incorrect Image import; using plain <img> with resolved asset URL
+
+export async function getStaticPaths() {
+    const workshops = await getCollection("workshops");
+    return workshops.map((workshop) => ({
+        params: { slug: workshop.id },
+        props: { workshop },
+    }));
+}
+
+const { workshop } = Astro.props;
+const { Content } = await render(workshop);
+// expose frontmatter fields for the template
+const { title, image } = workshop.data;
+const imageUrl = image?.src ?? "";
+---
+
+<MarkdownLayout frontmatter={workshop.data}>
+    <div slot="top">
+        <a href="/#workshops">Workshops</a>
+        <h1><span>{title}</span></h1>
+    </div>
+
+    <Content />]
+
+    <div slot="sidebar">
+        <img
+            width="300"
+            height="300"
+            src={imageUrl}
+            alt="workshop image"
+            class="image"
+        />
+    </div>
+</MarkdownLayout>
+
+<style>
+    a {
+        display: block;
+        margin-bottom: var(--sp-m);
+    }
+</style>

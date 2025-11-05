@@ -1,6 +1,9 @@
 ---
 /* check WorkshopCard.astro to get an idea of how to use these themes */
+import WorkshopCard from "./WorkshopCard.astro";
+import { getCollection } from "astro:content";
 const themes = ["grey", "green", "black"];
+const allWorkshops = await getCollection("workshops");
 ---
 
 <section class="container" id="workshops">
@@ -13,7 +16,18 @@ const themes = ["grey", "green", "black"];
     </p>
   </header>
   <ul>
-    <li>##WORKSHOP##</li>
+    {
+      allWorkshops.map((workshop: any, i: number) => (
+        <li>
+          <WorkshopCard
+            id={workshop.id}
+            title={workshop.data.title}
+            image={workshop.data.image?.src ?? ""}
+            theme={themes[i % themes.length]}
+          />
+        </li>
+      ))
+    }
   </ul>
 </section>
 
