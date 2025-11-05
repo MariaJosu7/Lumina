@@ -1,7 +1,7 @@
 ---
 name: Maria Josu
 function: Computational designer.
-pic: img/Maria's.jpeg
+pic: img/kristin.jpeg
 bio: computational designer who fuses technology and creativity to inspire innovative design thinking.
 ---
 

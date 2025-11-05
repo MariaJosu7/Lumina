@@ -1,5 +1,5 @@
-import { defineCollection, z } from 'astro:content';
-import type { ImageFunction } from 'astro:content';
+import { glob } from "astro/loaders";
+import { defineCollection, z } from "astro:content";
 
 const workshopsCollection = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/workshops" }),

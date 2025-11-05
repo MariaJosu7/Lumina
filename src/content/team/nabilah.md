@@ -1,7 +1,7 @@
 ---
 name: Nabilah Binti Zulkifly
 function: Creative Technologist
-pic: img/Nabilah.jpeg
+pic: img/neal.jpeg
 bio: Creative technologist and educator who explores the intersection of art, technology, and human creativity
 ---
 
